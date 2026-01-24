@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星空流动背景</title>
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+    <!-- 星云背景 -->
+    <div class="nebula-background">
+        <div class="nebula-layer"></div>
+        <div class="nebula-layer"></div>
+        <div class="nebula-layer"></div>
+    </div>
+    <div class="star-field" id="starField"></div>
+    <div class="title-section" id="titleSection">
+        <h1 class="main-title" id="mainTitle">★西米姐姐的星空★</h1>
+        <p class="subtitle" id="subtitle">浩瀚星空因你而特别......</p>
+    </div>
+    <div class="particle-cluster-container">
+        <div class="particle-cluster" id="particleCluster">
+            <!-- 粒子团光晕 -->
+            <div class="cluster-halo" id="clusterHalo"></div>
+            <!-- 动态生成的随机粒子 -->
+            <script>
+                // 生成随机粒子
+                const container = document.querySelector(".particle-cluster");
+                const totalParticles = 100; // 总粒子数
+                
+                for (let i = 0; i < totalParticles; i++) {
+                    const particle = document.createElement("div");
+                    particle.classList.add("particle");
+                    
+                    // 随机轨道类别
+                    const orbitTypes = [
+                        { className: "orbit-center", duration: 3, radius: 10 + Math.random() * 10, size: 4 + Math.random() * 2 },
+                        { className: "orbit-inner", duration: 4, radius: 20 + Math.random() * 15, size: 3 + Math.random() * 2 },
+                        { className: "orbit-mid-inner", duration: 6, radius: 35 + Math.random() * 15, size: 3 + Math.random() * 1.5 },
+                        { className: "orbit-mid-outer", duration: 8, radius: 55 + Math.random() * 15, size: 2.5 + Math.random() * 1.5 },
+                        { className: "orbit-outer", duration: 10, radius: 75 + Math.random() * 15, size: 2.5 + Math.random() * 1 },
+                        { className: "orbit-edge", duration: 14, radius: 90 + Math.random() * 15, size: 2 + Math.random() * 1 }
+                    ];
+                    
+                    const randomOrbit = orbitTypes[Math.floor(Math.random() * orbitTypes.length)];
+                    
+                    // 随机角度
+                    const angle = Math.random() * 360;
+                    
+                    // 添加类和样式
+                    particle.classList.add(randomOrbit.className);
+                    particle.style.setProperty("--radius", randomOrbit.radius);
+                    particle.style.width = `${randomOrbit.size}px`;
+                    particle.style.height = `${randomOrbit.size}px`;
+                    particle.style.animationDuration = `${randomOrbit.duration}s`;
+                    
+                    // 随机起始角度以避免所有粒子聚集
+                    particle.style.animationDelay = `${Math.random() * -5}s`;
+                    
+                    container.appendChild(particle);
+                }
+            </script>
+            <!-- 入口按钮 -->
+            <div class="entry-button" id="entryButton">入口</div>
+        </div>
+    </div>
+    
+    <!-- 欢迎文字（初始隐藏） -->
+    <div class="welcome-text" id="welcomeText" style="display: none;">
+        欢迎来到西米姐姐的星空宇宙
+    </div>
+    
+    <!-- 音乐播放卡片 -->
+    <div class="music-player" id="musicPlayer">
+        <div class="music-icon">🎵</div>
+    </div>
+    
+    <!-- 新布局（初始隐藏） -->
+    <div class="new-layout" id="newLayout" style="display: none;">
+        <!-- 星空背景粒子 -->
+        <div class="stars" id="stars"></div>
+        
+        <div class="layout-content">
+            <h1 class="layout-title">★ 西米姐姐的星空宇宙 ★</h1>
+            <p class="layout-subtitle">—— 探索属于你的星辰 ——</p>
+            
+            <div class="dynamic-container">
+                <div class="dynamic-item" id="traitNebula" onclick="expandToTraitNebula()">
+                    <div class="star-particles"></div>
+                    <div class="card-particles"></div>
+                    <div class="item-icon">🪐</div>
+                    <div class="item-label">特质星云</div>
+                    <div class="item-desc">发现你的独特星光</div>
+                </div>
+                
+                <div class="dynamic-item" id="memoryGalaxy" onclick="expandToMemoryGalaxy()">
+                    <div class="star-particles"></div>
+                    <div class="card-particles"></div>
+                    <div class="item-icon">🌟</div>
+                    <div class="item-label">回忆星河</div>
+                    <div class="item-desc">那些闪亮的时刻</div>
+                </div>
+            </div>
+            
+            <div class="dynamic-container">
+                <div class="dynamic-item" id="loveMessage" onclick="expandToLoveMessage()">
+                    <div class="star-particles"></div>
+                    <div class="card-particles"></div>
+                    <div class="item-icon">💌</div>
+                    <div class="item-label">小狗想给妈妈说的话</div>
+                    <div class="item-desc">最真挚的心声</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <script src="./src/script.js"></script>
+    <script>
+        // 获取按钮和粒子容器
+        const entryButton = document.getElementById('entryButton');
+        const particleCluster = document.getElementById('particleCluster');
+        const particles = document.querySelectorAll('.particle');
+        const welcomeText = document.getElementById('welcomeText');
+        const titleSection = document.getElementById('titleSection');
+        const mainTitle = document.getElementById('mainTitle');
+        const subtitle = document.getElementById('subtitle');
+        const clusterHalo = document.getElementById('clusterHalo');
+        
+        // 点击入口按钮的事件处理
+        entryButton.addEventListener('click', function() {
+            // 开始动画序列 - 调用script.js中定义的函数
+            if (window.startAnimationSequence) {
+                window.startAnimationSequence();
+            } else {
+                console.error('动画函数未加载，请稍后重试');
+            }
+        });
+        
+        // 注意：动画序列函数在script.js中定义，此处无需重复定义
+        
+        // 页面加载完成后初始化一些基础效果
+        window.addEventListener('load', function() {
+            // 初始化音乐播放器
+            if (window.initMusicPlayer) {
+                window.initMusicPlayer();
+            }
+        });
+        
+    </script>
+</body>
+</html>
